@@ -1,6 +1,5 @@
 using ClinicalGrpcService.Application;
 using ClinicalGrpcService.Grpc.Common;
-using ClinicalGrpcService.Grpc.Mappers;
 using ClinicalGrpcService.Grpc.Services;
 using ClinicalGrpcService.Infra;
 using ClinicalGrpcService.Infra.Extensions;
@@ -29,6 +28,7 @@ if (builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Lo
 }
 
 builder.Services.AddSingleton<PhysicianNoteRecordingMapper>();
+builder.Services.AddSingleton<RecordingPatientMapper>();
 
 var app = builder.Build();
 
@@ -41,6 +41,8 @@ await app.Services.InitialiseDatabaseAsync();
 
 // Configure the HTTP request pipeline.
 app.MapGrpcService<PhysicianNoteRecordingService>();
+app.MapGrpcService<PatientsService>();
+
 app.MapGet("/", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
 
 app.Run();

@@ -1,1 +1,10 @@
-﻿
+﻿global using ClinicalGrpcService.Application.Interfaces;
+global using ClinicalGrpcService.Domain.Entities.Patients;
+global using ClinicalGrpcService.Domain.ValueObjetcs;
+global using ClinicalGrpcService.Infra.Interfaces;
+global using ClinicalGrpcService.Infra.Models;
+global using ClinicalGrpcService.Domain.Entities;
+global using ClinicalGrpcService.Application.Services;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;

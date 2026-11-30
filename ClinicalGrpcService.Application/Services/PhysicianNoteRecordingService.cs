@@ -1,10 +1,4 @@
-﻿using ClinicalGrpcService.Application.Interfaces;
-using ClinicalGrpcService.Domain.Entities;
-using ClinicalGrpcService.Domain.ValueObjetcs;
-using ClinicalGrpcService.Infra.Interfaces;
-using Microsoft.Extensions.Logging;
-
-namespace ClinicalGrpcService.Application.Services;
+﻿namespace ClinicalGrpcService.Application.Services;
 
 public class PhysicianNoteRecordingService(
     IPhysicianNoteRecordingRepo noteRecordingRepo,

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using ClinicalGrpcService.Domain.Exceptions;
-using Grpc.Core;
 using Grpc.Core.Interceptors;
 
 namespace ClinicalGrpcService.Grpc.Common;

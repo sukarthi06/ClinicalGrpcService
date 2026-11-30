@@ -1,4 +1,6 @@
-﻿namespace ClinicalGrpcService.Infra.Interfaces;
+﻿using ClinicalGrpcService.Infra.Models;
+
+namespace ClinicalGrpcService.Infra.Interfaces;
 
 public interface IPatientRepo : IRepo<Patient>
 {
@@ -46,4 +48,7 @@ public interface IPatientRepo : IRepo<Patient>
         RecordingId recordingId,
         Guid? userId,
         CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<RecordingPatient>> GetPatientsByRecordingIdsAsync(
+        IReadOnlyCollection<RecordingId> recordingIds, CancellationToken cancellationToken);
 }

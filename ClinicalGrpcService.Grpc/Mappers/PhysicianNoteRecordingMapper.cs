@@ -1,9 +1,4 @@
-﻿using ClinicalGrpcService.Domain.Entities;
-using ClinicalGrpcService.Domain.ValueObjetcs;
-using ClinicalGrpcService.Grpc.Protos;
-using Riok.Mapperly.Abstractions;
-
-namespace ClinicalGrpcService.Grpc.Mappers;
+﻿namespace ClinicalGrpcService.Grpc.Mappers;
 
 [Mapper]
 public partial class PhysicianNoteRecordingMapper : MapperBase

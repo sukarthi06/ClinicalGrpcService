@@ -1,9 +1,4 @@
-﻿using ClinicalGrpcService.Application.Interfaces;
-using ClinicalGrpcService.Application.Services;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace ClinicalGrpcService.Application;
+﻿namespace ClinicalGrpcService.Application;
 
 public static class DependencyInjection
 {

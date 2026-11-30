@@ -1,5 +1,6 @@
 ﻿using ClinicalGrpcService.Domain.Entities.Patients;
 using ClinicalGrpcService.Domain.ValueObjetcs;
+using ClinicalGrpcService.Infra.Models;
 
 namespace ClinicalGrpcService.Application.Interfaces;
 
@@ -27,4 +28,7 @@ public interface IPatientService
 
     Task<bool> LinkRecordingAsync(
         PatientId patientId, RecordingId recordingId, Guid? userId, CancellationToken ct);
+
+    Task<IReadOnlyList<RecordingPatient>> GetByRecordingIdsAsync(
+        IReadOnlyCollection<RecordingId> recordingIds, CancellationToken ct);
 }

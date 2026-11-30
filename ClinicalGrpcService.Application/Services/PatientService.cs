@@ -1,9 +1,4 @@
-﻿using ClinicalGrpcService.Application.Interfaces;
-using ClinicalGrpcService.Domain.Entities.Patients;
-using ClinicalGrpcService.Domain.ValueObjetcs;
-using ClinicalGrpcService.Infra.Interfaces;
-
-namespace ClinicalGrpcService.Application.Services;
+﻿namespace ClinicalGrpcService.Application.Services;
 
 // No logging here: the repo already logs IDs, and everything passing through
 // this class (names, MRNs, emails, phones) is patient data.
@@ -53,4 +48,8 @@ public class PatientService(IPatientRepo patientRepo) : IPatientService
     public Task<bool> LinkRecordingAsync(
         PatientId patientId, RecordingId recordingId, Guid? userId, CancellationToken ct) =>
         patientRepo.LinkRecordingAsync(patientId, recordingId, userId, ct);
+
+    public Task<IReadOnlyList<RecordingPatient>> GetByRecordingIdsAsync(
+        IReadOnlyCollection<RecordingId> recordingIds, CancellationToken ct) =>
+        patientRepo.GetPatientsByRecordingIdsAsync(recordingIds, ct);
 }

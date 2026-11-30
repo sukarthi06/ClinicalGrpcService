@@ -9,7 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Protos\patients.proto" />
     <None Remove="Protos\phynoterecording.proto" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\patients.proto" GrpcServices="Server" />
   </ItemGroup>
 
   <ItemGroup>

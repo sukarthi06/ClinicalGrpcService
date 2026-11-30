@@ -1,5 +1,6 @@
 ﻿using ClinicalGrpcService.Infra.Exceptions;
 using ClinicalGrpcService.Infra.Extensions;
+using ClinicalGrpcService.Infra.Models;
 using System.Diagnostics;
 using System.Linq.Expressions;
 
@@ -400,5 +401,22 @@ public class PatientRepo(
                 recordingId.Value, patientId.Value, userId);
         }
         return result > 0;
+    }
+
+    public async Task<IReadOnlyList<RecordingPatient>> GetPatientsByRecordingIdsAsync(
+        IReadOnlyCollection<RecordingId> recordingIds, CancellationToken cancellationToken)
+    {
+        using var activity = ActivitySource.StartActivity(nameof(GetPatientsByRecordingIdsAsync));
+
+        if (recordingIds.Count == 0)
+            return [];
+
+        return await dbContext.PatientRecordings
+            .Where(pr => recordingIds.Contains(pr.RecordingId) && pr.RecordStatus == 1)
+            .Join(dbContext.Patients.Where(p => p.RecordStatus == 1),
+                  pr => pr.PatientId,
+                  p => p.PatientId,
+                  (pr, p) => new RecordingPatient(pr.RecordingId, p.Name, p.Mrn, p.Phone, p.Email))
+            .ToListAsync(cancellationToken);
     }
 }

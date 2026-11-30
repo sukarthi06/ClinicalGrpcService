@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option csharp_namespace = "ClinicalGrpcService.Grpc.Protos";
+
+package patients;
+
+service Patients {
+  rpc GetPatientsByRecordingIds (GetPatientsByRecordingIdsRequest) returns (GetPatientsByRecordingIdsResponse);
+}
+
+message GetPatientsByRecordingIdsRequest {
+  repeated string recording_ids = 1;
+}
+
+message GetPatientsByRecordingIdsResponse {
+  repeated RecordingPatientDto patients = 1;
+}
+
+message RecordingPatientDto {
+  string recording_id = 1;
+  string name = 2;
+  string mrn = 3;
+  string phone = 4;
+  string email = 5;
+}

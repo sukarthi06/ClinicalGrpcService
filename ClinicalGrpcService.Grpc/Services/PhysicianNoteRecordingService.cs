@@ -1,9 +1,4 @@
-﻿using ClinicalGrpcService.Application.Interfaces;
-using ClinicalGrpcService.Grpc.Mappers;
-using ClinicalGrpcService.Grpc.Protos;
-using Grpc.Core;
-
-namespace ClinicalGrpcService.Grpc.Services;
+﻿namespace ClinicalGrpcService.Grpc.Services;
 
 public class PhysicianNoteRecordingService(
     IPhysicianNoteRecordingService service,
