@@ -237,8 +237,8 @@ public class PatientRepo(
             .AsNoTracking()
             .Where(p => p.OrganizationId == organizationId && p.RecordStatus == 1)
             // Encrypted columns can't be sorted in the database, so sort by plain columns
-            //.OrderBy(p => p.Name)
-            //.ThenBy(p => p.PatientId)
+            .OrderBy(p => p.Name)
+            .ThenBy(p => p.PatientId)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);

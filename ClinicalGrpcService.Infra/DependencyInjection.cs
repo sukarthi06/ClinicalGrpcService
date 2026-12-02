@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Npgsql;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
@@ -125,6 +126,7 @@ public static class DependencyInjection
                 .AddAspNetCoreInstrumentation(options =>
                     options.Filter = httpContext => httpContext.Request.Path != "/")
                 .AddHttpClientInstrumentation()
+                .AddNpgsql()                                   // new
                 .AddSource("ClinicalGrpcService.Repository")
                 .AddOtlpExporter(ConfigureTraceExporter))
             .WithMetrics(metrics => metrics
