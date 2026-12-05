@@ -1,5 +1,6 @@
 using ClinicalGrpcService.Application;
 using ClinicalGrpcService.Infra;
+using ClinicalGrpcService.Infra.Extensions;
 using ClinicalService.Api.Common;
 using ClinicalService.Api.Endpoints;
 
@@ -46,5 +47,8 @@ app.MapDefaultEndpoints();
 app.MapGet("/", () => "ClinicalService.Api is running.");
 
 app.MapPatientEndpoints();
+
+// Runs before the app starts accepting requests.
+await app.Services.WarmUpDatabaseAsync();
 
 app.Run();
