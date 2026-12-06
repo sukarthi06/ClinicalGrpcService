@@ -52,4 +52,8 @@ public class PatientService(IPatientRepo patientRepo) : IPatientService
     public Task<IReadOnlyList<RecordingPatient>> GetByRecordingIdsAsync(
         IReadOnlyCollection<RecordingId> recordingIds, CancellationToken ct) =>
         patientRepo.GetPatientsByRecordingIdsAsync(recordingIds, ct);
+
+    public Task<IReadOnlyDictionary<PatientId, int>> GetRecordingCountsAsync(
+        IReadOnlyCollection<PatientId> patientIds, CancellationToken ct) =>
+        patientRepo.GetRecordingCountsAsync(patientIds, ct);
 }

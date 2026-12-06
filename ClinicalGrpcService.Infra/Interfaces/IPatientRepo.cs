@@ -51,4 +51,7 @@ public interface IPatientRepo : IRepo<Patient>
 
     Task<IReadOnlyList<RecordingPatient>> GetPatientsByRecordingIdsAsync(
         IReadOnlyCollection<RecordingId> recordingIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyDictionary<PatientId, int>> GetRecordingCountsAsync(
+        IReadOnlyCollection<PatientId> patientIds, CancellationToken cancellationToken);
 }

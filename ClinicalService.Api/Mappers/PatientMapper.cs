@@ -24,15 +24,16 @@ public static class PatientMapper
         LastModifiedBy = userId
     };
 
-    public static PatientResponse ToResponse(this Patient p) => new(
+    public static PatientResponse ToResponse(this Patient p, int recordingCount = 0) => new(
         p.PatientId.Value, p.OrganizationId.Value,
         p.Name, p.DoB, p.Sex, p.SexByBirth, p.Title, p.Mrn,
         p.Email, p.Phone,
         p.AddressLine1, p.AddressLine2, p.City, p.State, p.Zip,
-        p.CreatedAt, p.LastModifiedAt);
+        p.CreatedAt, p.LastModifiedAt, recordingCount);
 
-    public static IReadOnlyList<PatientResponse> ToResponse(this IEnumerable<Patient> patients) =>
-        patients.Select(ToResponse).ToList();
+    public static IReadOnlyList<PatientResponse> ToResponse(
+        this IEnumerable<Patient> patients, IReadOnlyDictionary<PatientId, int> counts) =>
+        patients.Select(p => p.ToResponse(counts.GetValueOrDefault(p.PatientId))).ToList();
 
     public static CreatePatientsResponse ToResponse(this PatientBulkResult result) => new(
         result.Created, result.Reactivated, result.Rejected,

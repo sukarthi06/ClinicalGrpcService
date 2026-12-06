@@ -419,4 +419,19 @@ public class PatientRepo(
                   (pr, p) => new RecordingPatient(pr.RecordingId, p.Name, p.Mrn, p.Phone, p.Email))
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<IReadOnlyDictionary<PatientId, int>> GetRecordingCountsAsync(
+        IReadOnlyCollection<PatientId> patientIds, CancellationToken cancellationToken)
+    {
+        var ids = patientIds.ToList();
+
+        var counts = await dbContext.PatientRecordings
+            .AsNoTracking()
+            .Where(r => ids.Contains(r.PatientId) && r.RecordStatus == 1)
+            .GroupBy(r => r.PatientId)
+            .Select(g => new { PatientId = g.Key, Count = g.Count() })
+            .ToListAsync(cancellationToken);
+
+        return counts.ToDictionary(x => x.PatientId, x => x.Count);
+    }
 }

@@ -17,7 +17,8 @@ public sealed record PatientResponse(
     string? State,
     string? Zip,
     DateTime CreatedAt,
-    DateTime? LastModifiedAt)
+    DateTime? LastModifiedAt,
+    int RecordingCount)
 {
     public override string ToString() => $"{nameof(PatientResponse)} {PatientId}";
 }

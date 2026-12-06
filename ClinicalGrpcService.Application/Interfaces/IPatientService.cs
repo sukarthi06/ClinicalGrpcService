@@ -31,4 +31,7 @@ public interface IPatientService
 
     Task<IReadOnlyList<RecordingPatient>> GetByRecordingIdsAsync(
         IReadOnlyCollection<RecordingId> recordingIds, CancellationToken ct);
+
+    Task<IReadOnlyDictionary<PatientId, int>> GetRecordingCountsAsync(
+        IReadOnlyCollection<PatientId> patientIds, CancellationToken ct);
 }

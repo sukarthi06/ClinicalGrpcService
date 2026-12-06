@@ -106,7 +106,10 @@ public static class PatientEndpoints
         var patients = await patientService.GetAllAsync(
             OrganizationId.Of(request.OrganizationId), request.PageNumber, request.PageSize, ct);
 
-        return TypedResults.Ok(patients.ToResponse());
+        var counts = await patientService.GetRecordingCountsAsync(
+            patients.Select(p => p.PatientId).ToList(), ct);
+
+        return TypedResults.Ok(patients.ToResponse(counts));
     }
 
     private static async Task<Results<Ok<PatientResponse>, NotFound>> GetByIdAsync(
@@ -118,9 +121,12 @@ public static class PatientEndpoints
         var patient = await patientService.GetByIdAsync(
             PatientId.Of(patientId), OrganizationId.Of(organizationId), ct);
 
-        return patient is null
-            ? TypedResults.NotFound()
-            : TypedResults.Ok(patient.ToResponse());
+        if (patient is null)
+            return TypedResults.NotFound();
+
+        var counts = await patientService.GetRecordingCountsAsync([patient.PatientId], ct);
+
+        return TypedResults.Ok(patient.ToResponse(counts.GetValueOrDefault(patient.PatientId)));
     }
 
     private static async Task<Ok<IReadOnlyList<PatientResponse>>> SearchAsync(
@@ -134,7 +140,10 @@ public static class PatientEndpoints
             request.Mrn, request.Email, request.Phone, request.Name,
             request.PageNumber, request.PageSize, ct);
 
-        return TypedResults.Ok(patients.ToResponse());
+        var counts = await patientService.GetRecordingCountsAsync(
+            patients.Select(p => p.PatientId).ToList(), ct);
+
+        return TypedResults.Ok(patients.ToResponse(counts));
     }
 
     private static async Task<Results<NoContent, NotFound>> UpdateAsync(
