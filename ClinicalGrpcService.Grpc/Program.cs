@@ -1,5 +1,6 @@
 using ClinicalGrpcService.Application;
 using ClinicalGrpcService.Grpc.Common;
+using ClinicalGrpcService.Grpc.Security;
 using ClinicalGrpcService.Grpc.Services;
 using ClinicalGrpcService.Infra;
 using ClinicalGrpcService.Infra.Extensions;
@@ -9,10 +10,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 
 // Add services to the container.
-builder.Services.AddGrpc(options => options.Interceptors.Add<ExceptionInterceptor>());
+builder.Services.AddGrpc(options =>
+{
+    options.Interceptors.Add<GrpcSecretServerInterceptor>();   // first: rejects before anything else runs
+    options.Interceptors.Add<ExceptionInterceptor>();
+});
 
 if (builder.Environment.IsEnvironment("Local"))
     builder.Configuration.AddUserSecrets<Program>(optional: true);
+
+builder.AddGrpcSecretFromKeyVault();
 
 builder.Host.AddHostInfrastructure(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
